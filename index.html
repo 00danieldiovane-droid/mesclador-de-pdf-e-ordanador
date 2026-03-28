@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editor de PDF Profissional | HPSM-MP</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <h1>PDF Editor</h1>
+            <div class="control-group">
+                <label for="pdf-input" class="btn-upload">Selecionar PDFs</label>
+                <input type="file" id="pdf-input" multiple accept="application/pdf" style="display:none">
+            </div>
+            <div class="control-group">
+                <label>Visualização (Colunas): <span id="col-count">2</span></label>
+                <input type="range" id="column-slider" min="1" max="8" value="2">
+            </div>
+            <div class="actions">
+                <button id="generate-btn" class="btn-primary" disabled>Gerar PDF Final</button>
+            </div>
+            
+            <div id="progress-container" style="display:none; margin-top:20px;">
+                <div style="font-size:12px; margin-bottom:5px; color:#cbd5e1;">Progresso: <span id="progress-percent">0%</span></div>
+                <div style="width:100%; height:10px; background:#475569; border-radius:5px; overflow:hidden;">
+                    <div id="progress-bar" style="width:0%; height:100%; background:#22c55e; transition:width 0.2s;"></div>
+                </div>
+            </div>
+            <div id="status-message" style="margin-top:10px; font-size:13px;"></div>
+        </aside>
+
+        <main class="main-content">
+            <div id="pages-container" class="pages-grid"></div>
+        </main>
+    </div>
+
+    <div id="move-modal" class="modal">
+        <div class="modal-content">
+            <h3>Mover Página</h3>
+            <p>Mover para a posição <span id="page-range-info" style="font-weight:bold; color:#2563eb;"></span>:</p>
+            <input type="number" id="move-to-input" min="1" value="1">
+            <div class="modal-actions">
+                <button id="cancel-move" class="btn-secondary">Cancelar</button>
+                <button id="confirm-move" class="btn-primary">Mover</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="save-modal" class="modal">
+        <div class="modal-content">
+            <h3>Salvar PDF</h3>
+            <p>Digite o nome para o arquivo:</p>
+            <div style="display:flex; align-items:center; gap:5px; margin:15px 0;">
+                <input type="text" id="file-name-input" placeholder="meu_documento" style="flex:1; padding:10px; border:2px solid #ddd; border-radius:8px;">
+                <span style="font-weight:bold; color:#64748b;">.pdf</span>
+            </div>
+            <div class="modal-actions">
+                <button id="confirm-save" class="btn-primary" style="width:100%;">Salvar e Baixar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
